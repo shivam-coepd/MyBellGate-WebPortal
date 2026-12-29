@@ -78,6 +78,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
       const response = await apiClient.login(phone, password);
       if (response.success) {
         const data = response.data as { token: string; user: User };
+        if (typeof data?.token !== "string" || !data.token.trim() || !data.user?.role) {
+          throw new Error("Incomplete sign-in response");
+        }
         const token = data.token;
         apiClient.setToken(token);
         setUser(data.user);
