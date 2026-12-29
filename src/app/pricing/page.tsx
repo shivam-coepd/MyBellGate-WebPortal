@@ -23,7 +23,7 @@ const Pricing: React.FC = () => {
     },
     {
       q: "How secure is resident data?",
-      a: "Data security is our priority. We use AES-256 encryption and are fully GDPR and SOC2 compliant.",
+      a: "Data security is our priority. Read our privacy policy or contact support for details on data handling.",
     },
   ];
 
@@ -43,7 +43,7 @@ const Pricing: React.FC = () => {
           Community Access
         </h1>
         <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12">
-          Choose the perfect plan for your residential or commercial complex.
+          Prices are in USD. <a className="underline" href="mailto:support@mygatebell.com?subject=INR%20pricing%20and%20taxes">Request an INR quote including taxes</a>.
           Scalable security designed for modern living.
         </p>
         {/* Toggle */}
@@ -53,17 +53,11 @@ const Pricing: React.FC = () => {
           >
             Monthly
           </span>
-          {/* <button
-            onClick={() => setIsAnnual(!isAnnual)}
-            className="w-14 h-8 bg-primary-container rounded-full p-1 relative transition-colors"
-          >
-            <div className={`w-6 h-6 bg-white rounded-full absolute transition-all ${isAnnual ? 'right-1' : 'left-1'}`}></div>
-          </button> */}
+
           <button
-            onClick={() => setIsAnnual(!isAnnual)}
+            aria-label="Annual billing" aria-pressed={isAnnual} onClick={() => setIsAnnual(!isAnnual)}
             // Added 'flex items-center' to ensure vertical centering
             className="w-14 h-8 bg-primary-container rounded-full p-1 relative transition-colors flex items-center"
-            aria-label="Toggle billing cycle"
           >
             <div
               className={`w-6 h-6 bg-white rounded-full shadow-sm transition-transform duration-200 ease-in-out ${isAnnual ? "translate-x-6" : "translate-x-0"
@@ -75,7 +69,7 @@ const Pricing: React.FC = () => {
           >
             Annual{" "}
             <span className="bg-secondary-container text-white text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider">
-              Save 20%
+              Save 20% or more
             </span>
           </span>
         </div>
@@ -95,7 +89,7 @@ const Pricing: React.FC = () => {
             <span className="text-4xl font-bold text-primary">
               {isAnnual ? "$39" : "$49"}
             </span>
-            <span className="text-on-surface-variant font-body-md">/month</span>
+            <span className="text-on-surface-variant font-body-md">USD/month{isAnnual && ", billed annually"}</span>
           </div>
           <ul className="space-y-4 mb-10 flex-grow">
             <li className="flex items-center gap-3">
@@ -117,9 +111,7 @@ const Pricing: React.FC = () => {
               </span>
             </li>
           </ul>
-          <button className="w-full py-4 border-2 border-slate-200 text-primary font-semibold rounded-[10px] hover:bg-slate-50 transition-colors">
-            Select Basic
-          </button>
+          <a href="/#demoSection" className="inline-block text-center w-full py-4 border-2 border-slate-200 text-primary font-semibold rounded-[10px] hover:bg-slate-50 transition-colors">Book a demo</a>
         </div>
 
         {/* Professional */}
@@ -137,7 +129,7 @@ const Pricing: React.FC = () => {
             <span className="text-4xl font-bold text-primary">
               {isAnnual ? "$99" : "$129"}
             </span>
-            <span className="text-on-surface-variant font-body-md">/month</span>
+            <span className="text-on-surface-variant font-body-md">USD/month{isAnnual && ", billed annually"}</span>
           </div>
           <ul className="space-y-4 mb-10 flex-grow">
             <li className="flex items-center gap-3">
@@ -161,9 +153,7 @@ const Pricing: React.FC = () => {
               <span className="font-body-md">Custom Branding</span>
             </li>
           </ul>
-          <button className="w-full py-4 bg-secondary text-white font-semibold rounded-[10px] hover:shadow-lg hover:shadow-blue-200 transition-all">
-            Select Professional
-          </button>
+          <a href="/#demoSection" className="inline-block text-center w-full py-4 bg-secondary text-white font-semibold rounded-[10px] hover:shadow-lg hover:shadow-blue-200 transition-all">Book a demo</a>
         </div>
 
         {/* Enterprise */}
@@ -192,9 +182,7 @@ const Pricing: React.FC = () => {
               <span className="font-body-md">Dedicated Success Manager</span>
             </li>
           </ul>
-          <button className="w-full py-4 bg-white text-primary font-semibold rounded-[10px] hover:bg-slate-100 transition-colors">
-            Contact Sales
-          </button>
+          <a href="/contact" className="inline-block text-center w-full py-4 bg-white text-primary font-semibold rounded-[10px] hover:bg-slate-100 transition-colors">Contact sales</a>
         </div>
       </section>
 
@@ -355,16 +343,10 @@ const Pricing: React.FC = () => {
             Ready to secure your gates?
           </h2>
           <p className="font-body-lg text-slate-300 mb-10 max-w-xl mx-auto relative z-10">
-            Join 5,000+ communities who trust MyGateBell for their daily
-            security and visitor management.
-          </p>
+            See how MyGateBell helps your society manage visitors and day-to-day operations.</p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 relative z-10">
-            <button className="bg-secondary text-white px-8 py-4 rounded-[10px] font-bold text-lg hover:shadow-xl transition-all">
-              Start Free Trial
-            </button>
-            <button className="bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-[10px] font-bold text-lg hover:bg-white/20 transition-all">
-              Schedule Demo
-            </button>
+            <a href="/contact" className="inline-block text-center bg-secondary text-white px-8 py-4 rounded-[10px] font-bold text-lg hover:shadow-xl transition-all">Contact sales</a>
+            <a href="/#demoSection" className="inline-block text-center bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-[10px] font-bold text-lg hover:bg-white/20 transition-all">Book a demo</a>
           </div>
         </div>
       </section>
