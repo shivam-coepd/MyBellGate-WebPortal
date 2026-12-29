@@ -9,9 +9,9 @@ const About: React.FC = () => {
         <div className="max-w-[1200px] mx-auto px-8 grid grid-cols-1 md:grid-cols-12 items-center gap-16">
           <div className="md:col-span-7">
             <span className="text-label-caps font-label-caps text-secondary uppercase tracking-widest mb-6 block">Our Story</span>
-            <h1 className="font-h1 text-h1 text-white/80 mb-8">Securing 1,000+ communities across India.</h1>
+            <h1 className="font-h1 text-h1 text-white/80 mb-8">Helping Indian societies manage their gates.</h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
-              MyGateBell is more than just a security app. We are the digital backbone of modern community living, ensuring safety, convenience, and peace of mind for millions of residents from Mumbai to Meghalaya.
+              MyGateBell is more than just a security app. We are the digital backbone of modern community living, ensuring safety, convenience, and peace of mind for residents and their families.
             </p>
           </div>
           <div className="md:col-span-5 relative">
@@ -53,28 +53,28 @@ const About: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
               <span className="text-secondary font-label-caps text-label-caps mb-4 block">2024 - Today</span>
-              <h3 className="font-h2 text-h2 text-primary text-3xl mb-6">Nationwide Scale.</h3>
+              <h3 className="font-h2 text-h2 text-primary text-3xl mb-6">Community management today</h3>
               <p className="font-body-md text-body-md text-on-surface-variant">
-                Today, MyGateBell is the trusted partner for over 27,000 communities. From gated villas to high-rise townships, we process over 5 million check-ins daily, making us the fastest-growing security platform in the region.
+                MyGateBell brings visitor approvals, society notices and maintenance payments together for residents and administrators.
               </p>
             </div>
             <div>
               <div className="grid grid-cols-2 gap-4">
-                <div className="bg-primary-container p-8 rounded-2xl text-center text-white">
-                  <div className="text-4xl font-bold mb-2">27k+</div>
+                <div className="bg-primary-container p-4 lg:p-6 rounded-2xl text-center text-white">
+                  <div className="text-xl lg:text-2xl font-bold mb-2">Manage</div>
                   <div className="text-blue-400 font-label-caps text-xs uppercase">Societies</div>
                 </div>
-                <div className="bg-white p-8 rounded-2xl text-center editorial-shadow">
-                  <div className="text-4xl font-bold text-primary mb-2">12M+</div>
+                <div className="bg-white p-4 lg:p-6 rounded-2xl text-center editorial-shadow">
+                  <div className="text-xl lg:text-2xl font-bold text-primary mb-2">Connect</div>
                   <div className="text-secondary font-label-caps text-xs uppercase">Residents</div>
                 </div>
-                <div className="bg-white p-8 rounded-2xl text-center editorial-shadow">
-                  <div className="text-4xl font-bold text-primary mb-2">150+</div>
-                  <div className="text-secondary font-label-caps text-xs uppercase">Cities</div>
+                <div className="bg-white p-4 lg:p-6 rounded-2xl text-center editorial-shadow">
+                  <div className="text-xl lg:text-2xl font-bold text-primary mb-2">Track</div>
+                  <div className="text-secondary font-label-caps text-xs uppercase">Visitors</div>
                 </div>
-                <div className="bg-secondary-container p-8 rounded-2xl text-center text-white">
-                  <div className="text-4xl font-bold mb-2">99.9%</div>
-                  <div className="text-white/80 font-label-caps text-xs uppercase">Uptime</div>
+                <div className="bg-secondary-container p-4 lg:p-6 rounded-2xl text-center text-white">
+                  <div className="text-xl lg:text-2xl font-bold mb-2">Share</div>
+                  <div className="text-white/80 font-label-caps text-xs uppercase">Notices</div>
                 </div>
               </div>
             </div>
@@ -113,7 +113,7 @@ const About: React.FC = () => {
               </div>
               <div>
                 <h4 className="font-h2 text-3xl text-primary mb-4">Local Impact</h4>
-                <p className="font-body-md text-on-surface-variant">MyGateBell has trained over 150,000 security personnel across India, providing them with digital literacy and elevating the standard of professional guarding services.</p>
+                <p className="font-body-md text-on-surface-variant">Our guard training guide covers visitor check-in, resident approvals and departures.</p>
               </div>
             </div>
           </div>
