@@ -22,7 +22,7 @@ export default function LayoutWrapper({
     <>
       {!shouldHide && <Navbar />}
       <div className="flex flex-col min-h-screen">
-        <main className="flex-grow">{children}</main>
+        <main className={shouldHide ? "flex-grow" : "flex-grow mgb-public"}>{children}</main>
       </div>
       {!shouldHide && <Footer />}
     </>
