@@ -3,6 +3,12 @@ import React from 'react';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 
 const Contact: React.FC = () => {
+  function compose(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const body = [fields.get("message"), "", fields.get("firstName") + " " + fields.get("lastName"), fields.get("email")].join("\n");
+    window.location.href = "mailto:support@mygatebell.com?subject=MyGateBell%20enquiry&body=" + encodeURIComponent(body);
+  }
   return (
     <div className="bg-background font-body-md text-on-surface">
       {/* Hero Section */}
@@ -42,7 +48,7 @@ const Contact: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-h2 text-xl text-primary mb-2">Head Office</h4>
-                    <p className="font-body-md text-on-surface-variant">3rd Floor, Walchand House, Happly Colony, Karve Nagar<br />Pune, Maharashtra 411038, India</p>
+                    <p className="font-body-md text-on-surface-variant">3rd Floor, Walchand House, Karve Nagar<br />Pune, Maharashtra 411038, India</p>
                   </div>
                 </div>
 
@@ -52,7 +58,7 @@ const Contact: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-h2 text-xl text-primary mb-2">Phone</h4>
-                    <p className="font-body-md text-on-surface-variant">+91 9154829627<br />Mon-Fri from 9 am to 6 pm</p>
+                    <p className="font-body-md text-on-surface-variant"><a href="tel:+919154829627">+91 9154829627</a><br />Mon-Fri from 9 am to 6 pm</p>
                   </div>
                 </div>
 
@@ -62,7 +68,7 @@ const Contact: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-h2 text-xl text-primary mb-2">Email</h4>
-                    <p className="font-body-md text-on-surface-variant">support@mygatebell.com</p>
+                    <p className="font-body-md text-on-surface-variant"><a className="underline" href="mailto:support@mygatebell.com">support@mygatebell.com</a></p>
                   </div>
                 </div>
               </div>
@@ -71,31 +77,32 @@ const Contact: React.FC = () => {
             {/* Contact Form */}
             <div className="bg-surface-container-low p-8 md:p-12 rounded-3xl">
               <h3 className="font-h2 text-2xl text-primary mb-8">Send us a message</h3>
-              <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-6" onSubmit={compose}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="font-label-caps text-sm text-on-surface-variant block">First Name</label>
-                    <input type="text" className="w-full px-4 py-3 rounded-xl border border-outline bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all" placeholder="John" />
+                    <label htmlFor="firstName" className="font-label-caps text-sm text-on-surface-variant block">First Name</label>
+                    <input id="firstName" name="firstName" required maxLength={100} pattern=".*\S.*" type="text" className="w-full px-4 py-3 rounded-xl border border-outline bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all" placeholder="John" />
                   </div>
                   <div className="space-y-2">
-                    <label className="font-label-caps text-sm text-on-surface-variant block">Last Name</label>
-                    <input type="text" className="w-full px-4 py-3 rounded-xl border border-outline bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all" placeholder="Doe" />
+                    <label htmlFor="lastName" className="font-label-caps text-sm text-on-surface-variant block">Last Name</label>
+                    <input id="lastName" name="lastName" required maxLength={100} pattern=".*\S.*" type="text" className="w-full px-4 py-3 rounded-xl border border-outline bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all" placeholder="Doe" />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="font-label-caps text-sm text-on-surface-variant block">Email Address</label>
-                  <input type="email" className="w-full px-4 py-3 rounded-xl border border-outline bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all" placeholder="john@example.com" />
+                  <label htmlFor="email" className="font-label-caps text-sm text-on-surface-variant block">Email Address</label>
+                  <input id="email" name="email" required pattern=".+@.+\..+" type="email" className="w-full px-4 py-3 rounded-xl border border-outline bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all" placeholder="john@example.com" />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="font-label-caps text-sm text-on-surface-variant block">Message</label>
-                  <textarea rows={4} className="w-full px-4 py-3 rounded-xl border border-outline bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none" placeholder="How can we help you?"></textarea>
+                  <label htmlFor="message" className="font-label-caps text-sm text-on-surface-variant block">Message</label>
+                  <textarea id="message" name="message" onChange={e => e.target.setCustomValidity(e.target.value.trim() ? "" : "Enter your message.")} required maxLength={900} rows={4} className="w-full px-4 py-3 rounded-xl border border-outline bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none" placeholder="How can we help you?"></textarea>
                 </div>
 
                 <button type="submit" className="w-full py-4 bg-primary text-white font-medium rounded-xl hover:bg-primary/90 transition-all shadow-md hover:shadow-lg">
-                  Send Message
+                  Open email draft
                 </button>
+                <p className="text-sm text-slate-700">Send the draft in your email app. If it does not open, email support@mygatebell.com directly.</p>
               </form>
             </div>
 

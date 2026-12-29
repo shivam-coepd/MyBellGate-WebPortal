@@ -7,7 +7,7 @@ import LayoutWrapper from "../components/LayoutWrapper";
 export const metadata: Metadata = {
   title: "MyGateBell - The New Standard of Entry",
   description:
-    "Empower your community with the world's most trusted gate management system. Seamless visitor tracking, automated deliveries, and real-time security alerts.",
+    "Manage society visitors, track deliveries and get real-time security alerts with MyGateBell.",
 };
 
 export default function RootLayout({

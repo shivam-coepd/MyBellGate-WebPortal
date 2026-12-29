@@ -18,18 +18,18 @@ const Footer: React.FC = () => {
           </Link>
           <p className="text-slate-500 dark:text-slate-400 max-w-xs mb-8">
             Redefining community living through technology, trust, and
-            transparency. Join 1,000+ societies today.
+            transparency.
           </p>
           <div className="flex gap-4">
             <a
               className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center hover:bg-secondary hover:text-white transition-all"
-              href="#"
+              href="/product" aria-label="Explore MyGateBell"
             >
               <Globe className="w-5 h-5" />
             </a>
             <a
               className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center hover:bg-secondary hover:text-white transition-all"
-              href="#"
+              href="mailto:support@mygatebell.com" aria-label="Email support"
             >
               <Mail className="w-5 h-5" />
             </a>
@@ -92,7 +92,7 @@ const Footer: React.FC = () => {
             <li>
               <a
                 className="text-slate-500 hover:text-secondary hover:underline decoration-2 underline-offset-4"
-                href="#"
+                href="/help"
               >
                 Help Center
               </a>
@@ -108,7 +108,7 @@ const Footer: React.FC = () => {
             <li>
               <a
                 className="text-slate-500 hover:text-secondary hover:underline decoration-2 underline-offset-4"
-                href="#"
+                href="/help#training"
               >
                 Guard Training
               </a>
@@ -117,11 +117,11 @@ const Footer: React.FC = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-8 py-8 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs text-slate-400">
+      <div className="max-w-7xl mx-auto px-8 py-8 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-4 justify-between items-center text-xs text-slate-400">
         <p>© 2026 MyGateBell. The New Standard of Society Management.</p>
         <div className="flex gap-6">
-          <a className="hover:text-primary" href="#">
-            Terms
+          <a className="hover:text-primary" href="mailto:support@mygatebell.com?subject=Request%20for%20service%20terms">
+            Request terms
           </a>
           <Link className="hover:text-primary" href="/privacy-policy">
             Privacy

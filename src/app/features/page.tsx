@@ -85,7 +85,7 @@ const Features: React.FC = () => {
               </div>
               <h3 className="font-h2 text-[32px] text-primary mb-4">Facility Booking</h3>
               <p className="font-body-md text-on-surface-variant mb-6">Manage common areas, clubhouses, and sports courts with an intelligent slots system and rule-based priority.</p>
-              <button className="bg-primary text-white px-6 py-2.5 rounded-[10px] text-sm font-semibold hover:bg-secondary transition-colors">Learn More</button>
+              <a href="/product" className="inline-block text-center bg-primary text-white px-6 py-2.5 rounded-[10px] text-sm font-semibold hover:bg-secondary transition-colors">Learn more</a>
             </div>
             <div className="flex-1 relative">
               <div className="bg-white p-6 rounded-2xl ambient-shadow w-full max-w-[320px] mx-auto rotate-2">
@@ -111,10 +111,10 @@ const Features: React.FC = () => {
       <section className="bg-primary-container py-24 text-center">
         <div className="max-w-[1200px] mx-auto px-8">
           <h2 className="font-h2 text-h2 text-white mb-6">Ready to upgrade your society?</h2>
-          <p className="text-on-primary-container font-body-lg max-w-2xl mx-auto mb-10">Join over 5,000+ premium communities who trust MyGateBell for their daily operations and security.</p>
+          <p className="text-on-primary-container font-body-lg max-w-2xl mx-auto mb-10">See how MyGateBell helps your society manage visitors and day-to-day operations.</p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <button className="bg-secondary text-white px-8 py-4 rounded-[10px] font-bold text-lg hover:translate-y-[-2px] transition-transform">Request a Demo</button>
-            <button className="border border-white/20 text-white px-8 py-4 rounded-[10px] font-bold text-lg hover:bg-white/5 transition-colors">Pricing Plans</button>
+            <a href="/#demoSection" className="inline-block text-center bg-secondary text-white px-8 py-4 rounded-[10px] font-bold text-lg hover:translate-y-[-2px] transition-transform">Book a demo</a>
+            <a href="/pricing" className="inline-block text-center border border-white/20 text-white px-8 py-4 rounded-[10px] font-bold text-lg hover:bg-white/5 transition-colors">Pricing plans</a>
           </div>
         </div>
       </section>

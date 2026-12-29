@@ -18,8 +18,8 @@ const Product: React.FC = () => {
               The premium ecosystem connecting residents, guards, and management in one seamless interface. Experience the new standard of entry for high-end gated communities.
             </p>
             <div className="flex flex-wrap gap-4">
-              <button className="bg-secondary px-8 py-4 rounded-[10px] text-white font-medium hover:bg-blue-600 transition-colors">Explore the Ecosystem</button>
-              <button className="bg-white/5 border border-white/20 px-8 py-4 rounded-[10px] text-white font-medium hover:bg-white/10 transition-colors">Watch Film</button>
+              <a href="#overview" className="inline-block text-center bg-secondary px-8 py-4 rounded-[10px] text-white font-medium hover:bg-blue-600 transition-colors">Explore the Ecosystem</a>
+              <a href="/features" className="inline-block text-center bg-white/5 border border-white/20 px-8 py-4 rounded-[10px] text-white font-medium hover:bg-white/10 transition-colors">View features</a>
             </div>
           </div>
           <div className="lg:col-span-5 relative">
@@ -37,7 +37,7 @@ const Product: React.FC = () => {
       </header>
 
       {/* The Ecosystem Grid */}
-      <section className="py-section_padding">
+      <section id="overview" className="scroll-mt-28 py-section_padding">
         <div className="max-w-[1200px] mx-auto px-6">
           <div className="text-center mb-20">
             <p className="text-label-caps text-secondary mb-4">THE THREE PILLARS</p>
@@ -45,7 +45,7 @@ const Product: React.FC = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter">
             {/* Resident App */}
-            <div className="md:col-span-8 bg-white p-10 rounded-[16px] ambient-shadow group hover:-translate-y-1 transition-transform">
+            <div className="md:col-span-8 bg-white p-6 lg:p-10 rounded-[16px] ambient-shadow group hover:-translate-y-1 transition-transform">
               <div className="flex flex-col md:flex-row gap-10">
                 <div className="flex-1">
                   <Home className="w-10 h-10 text-secondary mb-6" />
@@ -57,16 +57,16 @@ const Product: React.FC = () => {
                     <li className="flex items-center gap-2 text-sm font-medium"><CheckCircle2 className="w-4 h-4 text-secondary" /> Panic Button Emergency Link</li>
                   </ul>
                   <a href="https://play.google.com/store/apps/details?id=com.mygatebell.app" target="_blank">
-                    <button className="text-secondary font-semibold flex items-center gap-2 hover:gap-3 transition-all">Download App <ArrowRight className="w-5 h-5" /></button>
+                    <span className="text-secondary font-semibold flex items-center gap-2 hover:gap-3 transition-all">Download App <ArrowRight className="w-5 h-5" /></span>
                   </a>
                 </div>
                 <div className="flex-1 bg-surface-container rounded-xl overflow-hidden min-h-[300px]">
-                  <img className="w-full h-full object-cover" src="/assets/resident-dashbaord-mockup.png" alt="Resident App UI" />
+                  <img className="w-full h-full object-cover" loading="lazy" src="/assets/resident-dashbaord-mockup-1280.webp" srcSet="/assets/resident-dashbaord-mockup-640.webp 640w, /assets/resident-dashbaord-mockup-1280.webp 1280w" sizes="(min-width: 768px) 33vw, 100vw" alt="Resident App UI" />
                 </div>
               </div>
             </div>
             {/* Guard Station */}
-            <div className="md:col-span-4 bg-primary-container p-10 rounded-[16px] text-white">
+            <div className="md:col-span-4 bg-primary-container p-6 lg:p-10 rounded-[16px] text-white">
               <Shield className="w-10 h-10 text-blue-400 mb-6" />
               <h3 className="font-h2 text-[28px] mb-4 leading-tight">Guard Desk Station</h3>
               <p className="text-slate-400 mb-8">Empowering security staff with rapid verification tools and offline capability for zero-latency entry management.</p>
@@ -76,7 +76,7 @@ const Product: React.FC = () => {
               <p className="text-label-caps text-blue-400">OPTIMIZED FOR TABLETS</p>
             </div>
             {/* Management Portal */}
-            <div className="md:col-span-12 bg-white p-10 rounded-[16px] ambient-shadow flex flex-col md:flex-row items-center gap-12">
+            <div className="md:col-span-12 bg-white p-6 lg:p-10 rounded-[16px] ambient-shadow flex flex-col md:flex-row items-center gap-12">
               <div className="md:w-1/2 rounded-[16px] overflow-hidden border border-slate-100 shadow-2xl">
                 <img className="w-full h-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzKXP7VmWctQi2L1W0sCIHGqpQ_1yhnSSbq7UKerkxZnam0hIMfCMRl6r3Hjq3rcAwEbG16UVyzhInVOVPhKOgdchju1vxd_VZqJX44sYDZgFWp6QmLV7KrYnM3AS4qNFoMeUqyd7zLkRFx7EIWhB74NJDN7tGacLc--wor_kt7pL029ylWlfMKNOibjRx7eFLuwfTbgGzN_sE7HkvcwNzYUT2fqbsCAb0Kwtv5X6S4HFqpPfzSrzy7KXsFxgq8R4B4x7VrOn2TeQ" alt="Admin Dashboard" />
               </div>
@@ -84,7 +84,7 @@ const Product: React.FC = () => {
                 <LayoutDashboard className="w-10 h-10 text-secondary mb-6" />
                 <h3 className="font-h2 text-[32px] text-primary mb-4">Admin Command Center</h3>
                 <p className="text-on-surface-variant text-body-lg mb-8">The central nervous system for community management. Generate financial reports, manage staff shifts, and send community-wide broadcasts with unprecedented clarity.</p>
-                <div className="grid grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="p-4 bg-surface-container-low rounded-lg">
                     <p className="text-label-caps text-secondary mb-1">DATA INSIGHTS</p>
                     <p className="font-semibold">Live Traffic Flows</p>
@@ -163,10 +163,10 @@ const Product: React.FC = () => {
         <div className="max-w-[1200px] mx-auto px-6">
           <div className="bg-gradient-to-r from-blue-600 to-indigo-800 rounded-[32px] p-12 md:p-20 text-center text-white relative overflow-hidden">
             <h2 className="font-h2 text-h2 mb-8 relative z-10">Ready to Upgrade Your Entry Standard?</h2>
-            <p className="font-body-lg text-body-lg text-blue-100 mb-12 max-w-2xl mx-auto relative z-10">Join over 500+ premium residential complexes that have revolutionized their living experience with MyGateBell.</p>
+            <p className="font-body-lg text-body-lg text-blue-100 mb-12 max-w-2xl mx-auto relative z-10">See how MyGateBell helps your society manage visitors and day-to-day operations.</p>
             <div className="flex flex-col sm:flex-row justify-center gap-4 relative z-10">
-              <button className="bg-white text-blue-600 px-10 py-5 rounded-[12px] font-bold text-lg hover:bg-blue-50 transition-colors shadow-lg">Request a Demo</button>
-              <button className="bg-blue-900/30 backdrop-blur-md border border-white/20 text-white px-10 py-5 rounded-[12px] font-bold text-lg hover:bg-blue-900/50 transition-colors">Pricing Plans</button>
+              <a href="/#demoSection" className="inline-block text-center bg-white text-blue-600 px-10 py-5 rounded-[12px] font-bold text-lg hover:bg-blue-50 transition-colors shadow-lg">Book a demo</a>
+              <a href="/pricing" className="inline-block text-center bg-blue-900/30 backdrop-blur-md border border-white/20 text-white px-10 py-5 rounded-[12px] font-bold text-lg hover:bg-blue-900/50 transition-colors">Pricing plans</a>
             </div>
           </div>
         </div>
