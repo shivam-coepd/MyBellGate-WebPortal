@@ -20,7 +20,7 @@ import {
   QrCode,
   Building2,
 } from "lucide-react";
-const heroBackground = "/assets/heroBackground.png";
+import "./hero.css";
 
 const API_BASE =
   // process.env.NEXT_PUBLIC_API_URL || "https://app.mygatebell.com/backend";
@@ -35,7 +35,7 @@ async function submitSocietyRegistration(
     body: JSON.stringify(data),
   });
   const json = await res.json();
-  if (!res.ok || json.status === false) {
+  if (!res.ok || json.status === false || json.success === false) {
     throw new Error(json.message || "Submission failed. Please try again.");
   }
   return json;
@@ -44,17 +44,10 @@ async function submitSocietyRegistration(
 const Home: React.FC = () => {
   const [form, setForm] = useState({
     societyName: "",
-    address: "",
     city: "",
-    state: "",
-    pincode: "",
-    towers: "",
-    totalFlats: "",
     contactName: "",
     contactEmail: "",
     contactPhone: "",
-    gst: "",
-    pan: "",
     message: "",
   });
   const [submitting, setSubmitting] = useState(false);
@@ -64,46 +57,40 @@ const Home: React.FC = () => {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
+    setError("");
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    if (
-      !form.societyName ||
-      !form.city ||
-      !form.contactName ||
-      !form.contactEmail ||
-      !form.contactPhone
-    ) {
-      setError("Please fill in all required fields.");
+    if (submitting || submitted) return;
+    const phone = form.contactPhone.replace(/[\s()-]/g, "").replace(/^\+91/, "");
+    if (!/^[6-9]\d{9}$/.test(phone) || /^(\d)\1+$/.test(phone)) {
+      setError("Enter a valid 10-digit Indian mobile number.");
+      document.getElementById("contactPhone")?.focus();
       return;
     }
     setSubmitting(true);
     try {
       await submitSocietyRegistration({
-        societyName: form.societyName,
-        address: form.address,
-        city: form.city,
-        state: form.state,
-        pincode: form.pincode,
-        towers: form.towers ? parseInt(form.towers) : 1,
-        totalFlats: form.totalFlats ? parseInt(form.totalFlats) : 0,
-        contactName: form.contactName,
-        contactEmail: form.contactEmail,
-        contactPhone: form.contactPhone,
-        gst: form.gst || null,
-        pan: form.pan || null,
-        message: form.message,
+        societyName: form.societyName.trim(),
+        address: "",
+        city: form.city.trim(),
+        state: "",
+        pincode: "",
+        towers: 1,
+        totalFlats: 0,
+        contactName: form.contactName.trim(),
+        contactEmail: form.contactEmail.trim(),
+        contactPhone: phone,
+        gst: null,
+        pan: null,
+        message: form.message.trim(),
       });
       setSubmitted(true);
-    } catch (err: unknown) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Submission failed. Please try again.",
-      );
+    } catch {
+      setError("We could not confirm your request. Please contact support@mygatebell.com for help.");
     } finally {
       setSubmitting(false);
     }
@@ -111,149 +98,17 @@ const Home: React.FC = () => {
 
   return (
     <div className="bg-surface font-body-md text-on-background scroll-smooth">
-      {/* Hero section new */}
-      <div className="relative">
-        <section className="relative overflow-hidden py-16 lg:py-24">
-          <img
-            className="absolute left-0 top-0 z-0 h-full w-full object-cover object-top"
-            src={heroBackground}
-            alt="Background image"
-          />
-          <div className="max-w-7xl mx-auto px-4 xl:px-0 relative z-10">
-            <div className="grid gap-y-8 md:px-4 lg:grid-cols-2 lg:items-center lg:gap-x-12 lg:gap-y-0 lg:px-8 xl:gap-x-16 xl:px-10">
-              <div className="flex flex-col items-start sm:items-center sm:text-center lg:items-start lg:text-left">
-                <div className="items-center justify-center rounded-full text-sm font-medium whitespace-nowrap shadow-[0_2px_10px_0px_rgba(0,0,0,0.15)] inline-flex bg-white text-neutral-700 px-2.5 py-1">
-                  Introducing MyGateBell
-                </div>
-                <div className="bg-gradient-to-b from-slate-800 to-slate-600 bg-clip-text text-3xl font-semibold text-transparent lg:text-5xl mt-4 sm:mx-auto sm:w-2/3 sm:text-center md:w-1/2 lg:mx-0 lg:mt-6 lg:w-5/6 lg:text-left lg:leading-tight">
-                  Smart Security Starts at Your Gate.
-                </div>
-                <p className="mt-4 font-medium text-gray-700 text- sm:mx-auto sm:w-2/3 sm:text-center md:w-1/2 lg:mx-0 lg:mt-6 lg:w-11/12 lg:text-left">
-                  Empower your community with the world's most trusted gate
-                  management system. Seamless visitor tracking, automated
-                  deliveries, and real-time security alerts.
-                </p>
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:mt-12 mb-36">
-                  <a
-                    href="#demoSection"
-                    title="Learn more"
-                    className="items-center justify-center whitespace-nowrap text-sm font-medium transition-all focus:shadow-[0_0px_0px_2px_rgba(15,23,42,0.25),0_2px_10px_0px_rgba(0,0,0,0.05)] shadow-[0_2px_10px_0px_rgba(0,0,0,0.05)] border border-neutral-100 bg-white text-neutral-700 hover:border-neutral-200 hover:bg-neutral-100 disabled:border-slate-900/5 disabled:bg-slate-50/30 disabled:text-slate-900/20 px-4 py-2.5 rounded-[0.625rem] flex"
-                  >
-                    Book a Demo
-                    <svg
-                      className="shrink-0 ml-2 h-4"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                      data-slot="icon"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M14.615 1.595a.75.75 0 0 1 .359.852L12.982 9.75h7.268a.75.75 0 0 1 .548 1.262l-10.5 11.25a.75.75 0 0 1-1.272-.71l1.992-7.302H3.75a.75.75 0 0 1-.548-1.262l10.5-11.25a.75.75 0 0 1 .913-.143Z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </a>
-                  <a
-                    href="https://play.google.com/store/apps/details?id=com.mygatebell.app"
-                    target="_blank"
-                    title="Download App"
-                    className="items-center justify-center whitespace-nowrap text-sm font-medium transition-all focus:shadow-[0_0px_0px_2px_rgba(15,23,42,0.25),0_2px_10px_0px_rgba(0,0,0,0.05)] shadow-[0_2px_10px_0px_rgba(0,0,0,0.05)] bg-slate-900 text-white hover:bg-slate-800 disabled:bg-slate-900/30 disabled:text-slate-50/70 px-4 py-2.5 rounded-[0.625rem] flex"
-                  >
-                    Download App
-                    <svg
-                      className="shrink-0 ml-2 h-5 w-5"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d="M3.61 2.99c-.37.2-.61.59-.61 1.04v15.94c0 .45.24.84.61 1.04l9.25-9.01L3.61 2.99zm10.13 8.01 2.71-2.64-9.83-5.44 7.12 8.08zm3.74-2.06-2.98 2.91 2.98 2.91 3.95-2.19c.76-.42.76-1.52 0-1.94l-3.95-2.19zm-10.86 12.14 9.83-5.44-2.71-2.64-7.12 8.08z" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="absolute bottom-0 left-0 w-full leading-[0] translate-y-[1px]">
-            <svg
-              className="text-surface fill-current"
-              fill="none"
-              viewBox="0 0 1440 120"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M0 120L60 110C120 100 240 80 360 73.3C480 66.7 600 73.3 720 83.3C840 93.3 960 106.7 1080 103.3C1200 100 1320 80 1380 70L1440 60V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z"></path>
-            </svg>
-          </div>
-        </section>
-      </div>
-
-      {/* Stats Section */}
-      <section className="bg-surface py-16">
-        <div className="max-w-7xl mx-auto px-8 grid grid-cols-2 lg:grid-cols-4 gap-12">
-          <div className="text-center group">
-            <h3 className="font-h2 text-primary mb-2 transition-transform group-hover:scale-110 duration-500">
-              5M+
-            </h3>
-            <p className="text-on-surface-variant font-label-caps uppercase tracking-widest text-xs">
-              Homes Empowered
-            </p>
-          </div>
-          <div className="text-center group">
-            <h3 className="font-h2 text-primary mb-2 transition-transform group-hover:scale-110 duration-500">
-              27K+
-            </h3>
-            <p className="text-on-surface-variant font-label-caps uppercase tracking-widest text-xs">
-              Communities
-            </p>
-          </div>
-          <div className="text-center group">
-            <h3 className="font-h2 text-primary mb-2 transition-transform group-hover:scale-110 duration-500">
-              1B+
-            </h3>
-            <p className="text-on-surface-variant font-label-caps uppercase tracking-widest text-xs">
-              Entries Managed
-            </p>
-          </div>
-          <div className="text-center group">
-            <h3 className="font-h2 text-primary mb-2 transition-transform group-hover:scale-110 duration-500">
-              4.8★
-            </h3>
-            <p className="text-on-surface-variant font-label-caps uppercase tracking-widest text-xs">
-              App Store Rating
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* LOGO MARQUEE */}
-      <section>
-        <div className="logos-section">
-          <div className="logos-label">
-            Trusted by societies in cities across India
-          </div>
-          <div className="logos-track" id="logos-track">
-            {[
-              { name: "Greenwood Heights", city: "Navi Mumbai" },
-              { name: "Sunrise Valley", city: "Pune" },
-              { name: "Park View Residency", city: "Bengaluru" },
-              { name: "Blue Bell Towers", city: "Kolkata" },
-              { name: "Silver Oak Enclave", city: "Gurgaon" },
-              { name: "Lotus Garden", city: "Ahmedabad" },
-              { name: "Royal Palms", city: "Mumbai" },
-              { name: "Palm Heights", city: "Chennai" },
-            ].map((society, index) => (
-              <span key={index} className="logo-item">
-                <Building2
-                  className="w-4 h-4 inline-block"
-                  style={{ color: "#666" }}
-                />{" "}
-                {society.name} · {society.city}
-              </span>
-            ))}
-          </div>
-        </div>
+      <section className="mgb-hero">
+        <img src="/assets/heroBackground-1920.webp" srcSet="/assets/heroBackground-768.webp 768w, /assets/heroBackground-1920.webp 1920w" sizes="100vw" alt="" fetchPriority="high" width="1920" height="1280" />
+        <article>
+          <small>MyGateBell</small>
+          <h1 className="font-bold">Smart security starts at your gate</h1>
+          <p>Approve visitors, track deliveries and get real-time security alerts for your housing society.</p>
+          <nav aria-label="Get started">
+            <a href="#demoSection">Book a demo</a>
+            <a href="https://play.google.com/store/apps/details?id=com.mygatebell.app">Download app</a>
+          </nav>
+        </article>
       </section>
 
       {/* Product Overview */}
@@ -295,7 +150,7 @@ const Home: React.FC = () => {
                 <img
                   alt="Dashboard Mockup"
                   className="w-full object-cover transform translate-y-10 group-hover:translate-y-0 transition-transform duration-700 rounded-md"
-                  src="/assets/admin-panel-mockup.png"
+                  src="/assets/admin-panel-mockup-1280.webp" srcSet="/assets/admin-panel-mockup-640.webp 640w, /assets/admin-panel-mockup-1280.webp 1280w" sizes="(min-width: 1024px) 50vw, 100vw" loading="lazy" decoding="async"
                 />
               </div>
             </div>
@@ -326,7 +181,7 @@ const Home: React.FC = () => {
                 <img
                   alt="Mobile Mockup"
                   className="h-full object-contain transform translate-y-10 group-hover:translate-y-0 transition-transform duration-700 rounded-md"
-                  src="/assets/resident-dashbaord-mockup.png"
+                  src="/assets/resident-dashbaord-mockup-1280.webp" srcSet="/assets/resident-dashbaord-mockup-640.webp 640w, /assets/resident-dashbaord-mockup-1280.webp 1280w" sizes="(min-width: 1024px) 50vw, 100vw" loading="lazy" decoding="async"
                 />
               </div>
             </div>
@@ -356,7 +211,7 @@ const Home: React.FC = () => {
               </p>
               <div className="mt-4 bg-surface-container-low rounded-lg p-4 h-64">
                 <img
-                  alt="Security Guard"
+                  loading="lazy" alt="Security Guard"
                   className="w-full h-full object-cover rounded-md opacity-80 group-hover:opacity-100 transition-opacity"
                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSW4IP8EWGX2pWfaAOcDYoCq5UoayM7QRaohUNSEKBl3a-D7ugYp2zpNlQTd_hYRY7wUkFwTt5yAHnfVsw7YeI4xnnWjdBVtYkxddiIeFxlJ6OdgjIEbKcjpNsm9YUav7Wunc2nZXhw4F22WyaqusVx5gKPZ2p0fmPG3sIAeE78x06N8dPhv3kjkMGKtz_qWZFGXk-STriM4aayp9CMTIiw_vusiI3tNJ7xnaxy57gvs49eOMtMRBtB0Km9r8PcaUIW__mhG_8ZT4"
                 />
@@ -418,11 +273,11 @@ const Home: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-h2 text-xl text-white mb-2">
-                    End-to-End Encryption
+                      Visitor approvals
                   </h4>
                   <p className="text-primary-fixed-dim">
-                    All resident and visitor data is encrypted with 256-bit
-                    protocols, ensuring maximum privacy.
+                      Review entry requests before visitors enter your society.
+
                   </p>
                 </div>
               </div>
@@ -432,11 +287,11 @@ const Home: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-h2 text-xl text-white mb-2">
-                    Intruder Prevention
+                      Entry history
                   </h4>
                   <p className="text-primary-fixed-dim">
-                    Sophisticated block-lists and real-time facial matching at
-                    the gate entrance.
+                      Check visitor records with your society administrator.
+
                   </p>
                 </div>
               </div>
@@ -446,11 +301,11 @@ const Home: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-h2 text-xl text-white mb-2">
-                    GDPR Compliant
+                      Data privacy
                   </h4>
                   <p className="text-primary-fixed-dim">
-                    We strictly follow data protection laws to give you full
-                    control over your community data.
+                      <a className="underline" href="/privacy-policy">Read our privacy policy</a> to learn how we handle personal data.
+
                   </p>
                 </div>
               </div>
@@ -459,7 +314,7 @@ const Home: React.FC = () => {
           <div className="relative group">
             <div className="absolute -inset-4 bg-secondary/20 rounded-2xl blur-2xl group-hover:bg-secondary/30 transition-all duration-500"></div>
             <img
-              alt="Community Entrance"
+              loading="lazy" alt="Community Entrance"
               className="relative rounded-2xl shadow-2xl z-10 w-full object-cover aspect-[4/3]"
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZGTlEM2vszZgdU-IvlmkoVVGiQLYzxhCvnkJDlPm6Tqt9SuijxL7ZiMmAjEaVYG0AEIVM27bDg1PFKDqc3qty6j-YzUCXN82wMX18w4EWYVLXOrRhDhXwgAL_7EaZaVjlRc7axfq7TjzpNvdM-90naR2aQmm9hUgGnGfOxEQc0YXyZc1NBCH06vGhytivQPZgHC53K1EGNzZ7j8kv3Fyqzo-KKuXYXtjCqi5C3FEUtsmjOlU9bdKGFcZOxQ2hdn6SazUwFyuxfm0"
             />
@@ -475,7 +330,7 @@ const Home: React.FC = () => {
               The Implementation Path
             </h2>
             <p className="text-on-surface-variant font-body-lg">
-              Go live with MyGateBell in under 7 days.
+              Ask about the setup timeline for your society during your demo.
             </p>
           </div>
           <div className="relative grid md:grid-cols-3 gap-12">
@@ -510,89 +365,6 @@ const Home: React.FC = () => {
               </p>
             </div>
             <div className="hidden md:block absolute top-8 left-[15%] right-[15%] h-[2px] border-t-2 border-dashed border-secondary/20 z-0"></div>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="bg-white py-section_padding">
-        <div className="max-w-7xl mx-auto px-8">
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-surface rounded-xl p-8 shadow-sm hover:shadow-ambient transition-all border border-transparent hover:border-secondary/10">
-              <div className="flex gap-1 text-secondary mb-6">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} className="w-5 h-5 fill-current" />
-                ))}
-              </div>
-              <p className="font-body-md text-primary mb-8 italic">
-                "MyGateBell has completely changed how our RWA operates. The
-                accounting feature alone saved us 40 hours of manual work every
-                month."
-              </p>
-              <div className="flex items-center gap-4">
-                <img
-                  alt="Avatar"
-                  className="w-12 h-12 rounded-full border-2 border-white shadow-sm"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3B2NSg2eeBt-SSFM0tb5f1sEuMY0UvPXE7TtGWZ0kolR2Gq88TgfYwuQPKS5u9bMGUbCIyP5j2TkvpixXQnwG5i4fTpkuLaPiRiATrkByelrLTinHRT_stFRs53zItUhJY-ygLCBE5b8tLADTKltxzwMiivDUtIpjdh5Ax8WrMZekABAibNcDonO_CXxNi0iegnc7tOzvQCIBW-4YEwbZjain9PZx9GWCqEL4qjTOQ72Uqxg4Fqpli36PhiybeiBcW3UoWjphJQQ"
-                />
-                <div>
-                  <p className="font-bold text-sm">Anand Ranganathan</p>
-                  <p className="text-xs text-on-surface-variant">
-                    Secretary, Prestige Ferns
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="bg-surface rounded-xl p-8 shadow-sm hover:shadow-ambient transition-all border border-transparent hover:border-secondary/10">
-              <div className="flex gap-1 text-secondary mb-6">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} className="w-5 h-5 fill-current" />
-                ))}
-              </div>
-              <p className="font-body-md text-primary mb-8 italic">
-                "As a resident, I feel much safer knowing exactly who is
-                entering the building. The delivery pre-approval is a
-                lifesaver!"
-              </p>
-              <div className="flex items-center gap-4">
-                <img
-                  alt="Avatar"
-                  className="w-12 h-12 rounded-full border-2 border-white shadow-sm"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuANmU_k_r5DCwT2KKh1-RKWiIqkxwut9eeRBQX6cyD5nP85zn3ugZR_Km8FrGN9O9P97Idz79n8DBh1w4sEWaADUzhg2T5HV0YTolUerv3EEu4zAAAKcCu1cwJmeCVHolvJEPredTNCatUR9FlrWOaCtDOVrOs3htUHTSWnDEyghg1fc_Y9QiJ2yt92ZH_XAzKeyQcMrVCklge6f9bnbrzbYRmxjeyKSLkayJKT1JzHLkmdJ464xmESWQ-UuYQtLgOFLCfg0t6yMAs"
-                />
-                <div>
-                  <p className="font-bold text-sm">Priya Sharma</p>
-                  <p className="text-xs text-on-surface-variant">
-                    Resident, Godrej Properties
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="bg-surface rounded-xl p-8 shadow-sm hover:shadow-ambient transition-all border border-transparent hover:border-secondary/10">
-              <div className="flex gap-1 text-secondary mb-6">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} className="w-5 h-5 fill-current" />
-                ))}
-              </div>
-              <p className="font-body-md text-primary mb-8 italic">
-                "The transition was seamless. Their support team was there at
-                every step. Truly the new standard for Indian gated
-                communities."
-              </p>
-              <div className="flex items-center gap-4">
-                <img
-                  alt="Avatar"
-                  className="w-12 h-12 rounded-full border-2 border-white shadow-sm"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnGPUyJY9AuY1IioJtZJQtJ2_ezGxlUrk7YEFcOpU78ZJY7Y1l8zwqghy7FVg-6hP5NsY1MGTjpzF2sKzyQvyZ5iRsd4VpzjpG_7hwVkzS_ACTHhIqkcHLr9uIQJm0IuDZKl14sYOCaSF-ZGA0h5MJrMvUaSkw6DmfHFzec3t9gXHBb8q318EL1RQEUVaxfIRzQKjfDh5gW7FwJbJybm1UfYZQIuhuRvimfHRy4maCHlGprtGBrgehHcjI72zmdoMWJsgvXxOqG0c"
-                />
-                <div>
-                  <p className="font-bold text-sm">Vikram Seth</p>
-                  <p className="text-xs text-on-surface-variant">
-                    Director, Asset Management
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -664,8 +436,9 @@ const Home: React.FC = () => {
                         />
                       </svg>
                     ),
-                    title: "Data Localized in India",
-                    desc: "100% compliant with Indian data privacy laws",
+                  title: "Visitor management",
+                  desc: "See how guards record arrivals",
+
                   },
                   {
                     icon: (
@@ -684,7 +457,7 @@ const Home: React.FC = () => {
                       </svg>
                     ),
                     title: "Instant Visitor Alerts",
-                    desc: "Get notified on your phone in under 2 seconds",
+                  desc: "Review entry requests on your phone",
                   },
                   {
                     icon: (
@@ -702,8 +475,9 @@ const Home: React.FC = () => {
                         />
                       </svg>
                     ),
-                    title: "24/7 Support",
-                    desc: "Round-the-clock assistance guaranteed",
+                  title: "Support options",
+                  desc: "Compare the support included with each plan",
+
                   },
                   {
                     icon: (
@@ -721,8 +495,9 @@ const Home: React.FC = () => {
                         />
                       </svg>
                     ),
-                    title: "500+ Communities",
-                    desc: "Trusted by societies across India",
+                  title: "Community notices",
+                  desc: "Share updates with residents",
+
                   },
                 ].map((item, i) => (
                   <div
@@ -744,66 +519,13 @@ const Home: React.FC = () => {
                 ))}
               </div>
 
-              {/* Stats row */}
-              <div className="grid grid-cols-3 gap-3">
-                {[
-                  { value: "99.9%", label: "Uptime" },
-                  { value: "<2s", label: "Response" },
-                  { value: "4.8★", label: "Rating" },
-                ].map((stat, i) => (
-                  <div
-                    key={i}
-                    className="text-center py-4 rounded-xl bg-white border border-slate-200/80 shadow-sm"
-                  >
-                    <div className="text-secondary font-extrabold text-lg leading-none mb-1">
-                      {stat.value}
-                    </div>
-                    <div className="text-slate-400 text-[11px] font-medium uppercase tracking-wider">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Social proof quote */}
-              <div className="p-5 rounded-xl bg-gradient-to-br from-secondary/5 to-blue-500/5 border border-secondary/10">
-                <div className="flex gap-1 mb-3">
-                  {[...Array(5)].map((_, i) => (
-                    <svg
-                      key={i}
-                      className="w-4 h-4 text-amber-400"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
-                </div>
-                <p className="text-slate-600 text-sm leading-relaxed italic mb-3">
-                  "MyGateBell transformed our gate management. Visitor tracking
-                  is now seamless and security has improved dramatically."
-                </p>
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-gradient-to-br from-secondary to-blue-500 flex items-center justify-center text-white text-xs font-bold">
-                    RK
-                  </div>
-                  <div>
-                    <div className="text-slate-800 text-xs font-semibold">
-                      Rajesh Kumar
-                    </div>
-                    <div className="text-slate-400 text-[11px]">
-                      Secretary, Prestige Shantiniketan
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
 
             {/* Right Column — Form */}
             <div className="lg:col-span-3">
               <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xl shadow-slate-200/50">
                 {submitted ? (
-                  <div className="flex flex-col items-center justify-center py-20 text-center animate-fade-in">
+                  <div role="status" className="flex flex-col items-center justify-center py-20 text-center animate-fade-in">
                     <div className="w-20 h-20 rounded-full bg-green-50 flex items-center justify-center mb-6">
                       <CheckCircle2 className="w-10 h-10 text-green-500" />
                     </div>
@@ -811,14 +533,14 @@ const Home: React.FC = () => {
                       Request Submitted!
                     </h3>
                     <p className="text-slate-500 max-w-sm leading-relaxed">
-                      We'll get back to you within 24 hours. Check your email
-                      for confirmation.
+                    We received your demo request. Our team will use the contact details you provided.
+
                     </p>
                   </div>
                 ) : (
                   <form className="space-y-7" onSubmit={handleSubmit}>
-                    {error && (
-                      <div className="flex items-start gap-3 bg-red-50 border border-red-200/80 rounded-xl px-4 py-3.5 animate-fade-in">
+                    {error && !error.startsWith("Enter a valid") && (
+                      <div role="alert" className="flex items-start gap-3 bg-red-50 border border-red-200/80 rounded-xl px-4 py-3.5 animate-fade-in">
                         <svg
                           className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5"
                           fill="none"
@@ -866,7 +588,7 @@ const Home: React.FC = () => {
 
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div className="sm:col-span-2">
-                          <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
+                          <label htmlFor="societyName" className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
                             Society / Community Name{" "}
                             <span className="text-red-500">*</span>
                           </label>
@@ -874,99 +596,28 @@ const Home: React.FC = () => {
                             className="w-full bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary/40 transition-all"
                             placeholder="e.g. Ferns City"
                             type="text"
-                            name="societyName"
+                            id="societyName" name="societyName" pattern=".*\S.*" title="Enter a value other than spaces"
                             value={form.societyName}
                             onChange={handleChange}
                             required
                           />
                         </div>
 
-                        <div className="sm:col-span-2">
-                          <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
-                            Address
-                          </label>
-                          <input
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary/40 transition-all"
-                            placeholder="Street / locality"
-                            type="text"
-                            name="address"
-                            value={form.address}
-                            onChange={handleChange}
-                          />
-                        </div>
-
                         <div>
-                          <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
+                          <label htmlFor="city" className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
                             City <span className="text-red-500">*</span>
                           </label>
                           <input
                             className="w-full bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary/40 transition-all"
                             placeholder="e.g. Bengaluru"
                             type="text"
-                            name="city"
+                            id="city" name="city" pattern=".*\S.*" title="Enter a value other than spaces"
                             value={form.city}
                             onChange={handleChange}
                             required
                           />
                         </div>
 
-                        <div>
-                          <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
-                            State
-                          </label>
-                          <input
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary/40 transition-all"
-                            placeholder="e.g. Karnataka"
-                            type="text"
-                            name="state"
-                            value={form.state}
-                            onChange={handleChange}
-                          />
-                        </div>
-
-                        <div>
-                          <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
-                            Pincode
-                          </label>
-                          <input
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary/40 transition-all"
-                            placeholder="560001"
-                            type="text"
-                            name="pincode"
-                            value={form.pincode}
-                            onChange={handleChange}
-                          />
-                        </div>
-
-                        <div>
-                          <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
-                            Towers
-                          </label>
-                          <input
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary/40 transition-all"
-                            placeholder="1"
-                            type="number"
-                            min="1"
-                            name="towers"
-                            value={form.towers}
-                            onChange={handleChange}
-                          />
-                        </div>
-
-                        <div>
-                          <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
-                            Total Flats
-                          </label>
-                          <input
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary/40 transition-all"
-                            placeholder="100"
-                            type="number"
-                            min="0"
-                            name="totalFlats"
-                            value={form.totalFlats}
-                            onChange={handleChange}
-                          />
-                        </div>
                       </div>
                     </div>
 
@@ -1003,14 +654,14 @@ const Home: React.FC = () => {
 
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div className="sm:col-span-2">
-                          <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
+                          <label htmlFor="contactName" className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
                             Contact Name <span className="text-red-500">*</span>
                           </label>
                           <input
                             className="w-full bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary/40 transition-all"
                             placeholder="Your full name"
                             type="text"
-                            name="contactName"
+                            id="contactName" name="contactName" pattern=".*\S.*" title="Enter a value other than spaces"
                             value={form.contactName}
                             onChange={handleChange}
                             required
@@ -1018,14 +669,14 @@ const Home: React.FC = () => {
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
+                          <label htmlFor="contactEmail" className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
                             Email <span className="text-red-500">*</span>
                           </label>
                           <input
                             className="w-full bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary/40 transition-all"
                             placeholder="you@example.com"
                             type="email"
-                            name="contactEmail"
+                            id="contactEmail" name="contactEmail" pattern=".+@.+\..+" title="Enter your complete email address"
                             value={form.contactEmail}
                             onChange={handleChange}
                             required
@@ -1033,57 +684,30 @@ const Home: React.FC = () => {
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
+                          <label htmlFor="contactPhone" className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
                             Phone <span className="text-red-500">*</span>
                           </label>
                           <input
                             className="w-full bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary/40 transition-all"
                             placeholder="+91 98765 43210"
                             type="tel"
-                            name="contactPhone"
+                            aria-describedby="phoneError" id="contactPhone" name="contactPhone"
                             value={form.contactPhone}
                             onChange={handleChange}
                             required
                           />
-                        </div>
-
-                        <div>
-                          <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
-                            GST Number
-                          </label>
-                          <input
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary/40 transition-all"
-                            placeholder="Optional"
-                            type="text"
-                            name="gst"
-                            value={form.gst}
-                            onChange={handleChange}
-                          />
-                        </div>
-
-                        <div>
-                          <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
-                            PAN Number
-                          </label>
-                          <input
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary/40 transition-all"
-                            placeholder="Optional"
-                            type="text"
-                            name="pan"
-                            value={form.pan}
-                            onChange={handleChange}
-                          />
+                          <span role="alert" id="phoneError" className="text-sm text-red-700">{error.startsWith("Enter a valid") ? error : ""}</span>
                         </div>
 
                         <div className="sm:col-span-2">
-                          <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
+                          <label htmlFor="message" className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">
                             Message
                           </label>
                           <textarea
                             className="w-full bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-secondary/40 transition-all resize-none"
                             placeholder="Any specific requirements or questions..."
                             rows={3}
-                            name="message"
+                            id="message" name="message"
                             value={form.message}
                             onChange={handleChange}
                           />
@@ -1145,8 +769,8 @@ const Home: React.FC = () => {
                       </button>
 
                       <p className="text-center text-slate-400 text-xs mt-4">
-                        By submitting, you agree to our Terms of Service &
-                        Privacy Policy
+                      See how we use your details in our <a href="/privacy-policy" className="underline">Privacy Policy</a>. <a href="mailto:support@mygatebell.com?subject=Request%20for%20service%20terms" className="underline">Request service terms</a>.
+
                       </p>
                     </div>
                   </form>
@@ -1193,7 +817,7 @@ const Home: React.FC = () => {
               <img
                 alt="Phone App"
                 className="rounded-[40px] border-[6px] border-white shadow-2xl"
-                src="/assets/cta-section.png"
+                src="/assets/cta-section-1280.webp" srcSet="/assets/cta-section-640.webp 640w, /assets/cta-section-1280.webp 1280w" sizes="(min-width: 1024px) 50vw, 100vw" loading="lazy" decoding="async"
               />
             </div>
           </div>

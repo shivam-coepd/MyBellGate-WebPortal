@@ -157,3 +157,11 @@ h6 {
 .hero-trust-text strong {
   color: #858585;
 }
+
+.mgb-public [id] { scroll-margin-top: 7rem; }
+.mgb-public :is(h1,h2,h3,h4,p) { overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .mgb-public h1 { font-size: clamp(2rem, 9vw, 3rem); line-height: 1.12; }
+  .mgb-public h2 { font-size: clamp(1.6rem, 7vw, 2.25rem); line-height: 1.18; }
+  .mgb-public h3.font-h2 { font-size: 1.5rem; line-height: 1.2; }
+}

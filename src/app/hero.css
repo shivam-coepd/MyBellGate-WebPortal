@@ -1,0 +1,18 @@
+.mgb-hero {isolation:isolate;position:relative;overflow:hidden;background:#f8fafc;color:#142543}
+.mgb-hero img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:-2}
+.mgb-hero::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f8fafc 0%,rgba(248,250,252,.91) 56%,transparent 83%)}
+.mgb-hero article {max-width:38rem;width:49%;padding:clamp(4rem,9vw,9rem) 6%}
+.mgb-hero small {font-weight:700;font-size:1rem;color:#105da3}
+.mgb-hero h1 {font-size:clamp(2.25rem,4.5vw,4.35rem);line-height:1.06;letter-spacing:-.04em;text-wrap:balance;margin:.35em 0}
+.mgb-hero p {font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.6;color:#2e435f;max-width:45ch;margin:0}
+.mgb-hero nav {display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem}
+.mgb-hero a {display:inline-flex;align-items:center;justify-content:center;padding:0 1.25rem;min-height:3.25rem;border:1px solid #142543;background:#142543;color:white;border-radius:.75rem;text-decoration:none;font-weight:600}
+.mgb-hero a+a {background:white;color:#142543}
+.mgb-hero a:hover {background:#125d9e;color:white}
+.mgb-hero a:focus-visible {outline:3px solid #0563ae;outline-offset:4px}
+@media(max-width:60rem){
+ .mgb-hero article {width:auto;padding:2.5rem 6% 13rem}
+ .mgb-hero img {object-position:center bottom;height:22rem;top:auto}
+ .mgb-hero::before {background:linear-gradient(to top,transparent 0,#f8fafc 12rem)}
+ .mgb-hero a {flex:1 0 auto}
+}
