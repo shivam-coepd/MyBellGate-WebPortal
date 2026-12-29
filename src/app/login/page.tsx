@@ -9,7 +9,6 @@ const Login: React.FC = () => {
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
@@ -18,10 +17,16 @@ const Login: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    if (loading) return;
+    if (!phone.trim() || !password.trim()) {
+      setError("Enter your account ID and password.");
+      document.getElementById(!phone.trim() ? "accountId" : "password")?.focus();
+      return;
+    }
     setLoading(true);
 
     try {
-      await login(phone, password);
+      await login(phone.trim(), password);
 
       // Redirect based on role
       const userStr = localStorage.getItem("user");
@@ -38,15 +43,15 @@ const Login: React.FC = () => {
           );
         }
       }
-    } catch (err: any) {
-      setError(err.message || "Login failed. Please try again.");
+    } catch {
+      setError("Sign-in failed. Check your details and connection, then try again.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between font-sans relative overflow-hidden bg-cover bg-center" style={{ backgroundImage: `linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.15)), url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1920&auto=format&fit=crop')` }}>
+    <div className="min-h-screen flex flex-col justify-between font-sans relative overflow-hidden bg-cover bg-center" style={{ backgroundImage: `linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.15)), url('/assets/heroBackground-1920.webp')` }}>
 
       {/* Header / Navbar */}
       <header className="w-full px-12 py-6 flex justify-end items-center space-x-8 text-sm font-medium text-gray-700 z-10 bg-white/60 backdrop-blur-sm shadow-sm">
@@ -78,20 +83,20 @@ const Login: React.FC = () => {
             </div>
 
             {error && (
-              <div className="mb-4 p-3 bg-red-50 border border-red-100 rounded-xl flex items-center space-x-2">
+              <div role="alert" className="mb-4 p-3 bg-red-50 border border-red-100 rounded-xl flex items-center space-x-2">
                 <AlertCircle className="w-4 h-4 text-red-500 flex-shrink-0" />
                 <span className="text-red-700 text-xs font-medium">{error}</span>
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form noValidate onSubmit={handleSubmit} className="space-y-4">
               {/* Phone Field */}
               <div>
                 <div className="relative">
                   <User className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                   <input
-                    type="tel"
-                    id="phone"
+                    type="text" id="accountId" autoComplete="username" aria-label="Account ID"
+
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full pl-12 pr-4 py-3 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 text-gray-800 transition"
@@ -107,7 +112,7 @@ const Login: React.FC = () => {
                   <Lock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                   <input
                     type={showPassword ? "text" : "password"}
-                    id="password"
+                    id="password" autoComplete="current-password" aria-label="Password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="w-full pl-12 pr-12 py-3 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 text-gray-800 transition"
@@ -116,7 +121,7 @@ const Login: React.FC = () => {
                   />
                   <button
                     type="button"
-                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -126,16 +131,8 @@ const Login: React.FC = () => {
 
               {/* Utilities */}
               <div className="flex items-center justify-between text-xs font-medium px-1">
-                <a href="#" className="text-blue-500 hover:underline">Forgot Password?</a>
-                <label className="flex items-center space-x-1.5 cursor-pointer text-gray-500">
-                  <input
-                    type="checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
-                    className="rounded border-gray-300 text-blue-500 focus:ring-blue-500 w-3.5 h-3.5"
-                  />
-                  <span>Remember Me</span>
-                </label>
+                <a href="/help#account" className="text-blue-500 hover:underline">Password help</a>
+
               </div>
 
               {/* Action Button */}
@@ -148,13 +145,6 @@ const Login: React.FC = () => {
                 {!loading && <ArrowUpRight className="w-4 h-4" />}
               </button>
             </form>
-
-            {/* <div className="mt-6 text-center text-xs text-gray-500">
-              Don't have an account?{" "}
-              <a href="/register" className="text-blue-500 font-semibold hover:underline">
-                Request Access
-              </a>
-            </div> */}
           </div>
 
           {/* Right Column: Promotional Branding Layout (Occupies 5 columns always) */}
@@ -185,7 +175,7 @@ const Login: React.FC = () => {
             {/* Illustration/Image Display Area */}
             <div className="my-4 relative w-full aspect-square max-w-[140px] lg:max-w-[280px] bg-white rounded-full p-2 shadow-inner border border-slate-100 overflow-hidden flex items-center justify-center">
               <img
-                src="https://i.pinimg.com/736x/96/1b/7a/961b7ad666b29c2f6bdc30c54987e1b0.jpg"
+                src="/assets/heroBackground-768.webp"
                 alt="Community Lifestyle Representation"
                 className="w-full h-full object-cover rounded-full"
               />
@@ -203,7 +193,7 @@ const Login: React.FC = () => {
       {/* Footer Details */}
       <footer className="w-full px-12 py-4 flex flex-col sm:flex-row justify-between items-center text-[11px] text-gray-500 bg-white/70 backdrop-blur-xs border-t border-gray-200/50 z-10">
         <div className="flex space-x-4 mb-2 sm:mb-0">
-          <a href="privacy-policy" className="hover:underline">Terms & Policy</a>
+          <a href="/privacy-policy" className="hover:underline">Privacy policy</a>
         </div>
         <div>
           <span>© 2026 MyGateBell</span>
@@ -215,137 +205,3 @@ const Login: React.FC = () => {
 };
 
 export default Login;
-
-
-// "use client";
-// import React, { useState } from "react";
-// import { useRouter } from "next/navigation";
-// import { Lock, Phone, AlertCircle } from "lucide-react";
-// import { useAuth } from "../../contexts/AuthContext";
-
-// const Login: React.FC = () => {
-//   const [phone, setPhone] = useState("");
-//   const [password, setPassword] = useState("");
-//   const [error, setError] = useState("");
-//   const [loading, setLoading] = useState(false);
-//   const { login } = useAuth();
-//   const navigate = useRouter();
-
-//   const handleSubmit = async (e: React.FormEvent) => {
-//     e.preventDefault();
-//     setError("");
-//     setLoading(true);
-
-//     try {
-//       await login(phone, password);
-
-//       // Redirect based on role
-//       const userStr = localStorage.getItem("user");
-//       if (userStr) {
-//         const user = JSON.parse(userStr);
-//         if (user.role === "super_admin") {
-//           navigate.push("/super-admin/dashboard");
-//         } else if (user.role === "admin") {
-//           navigate.push("/admin/dashboard");
-//         } else {
-//           // Guards and residents use the mobile app — show a friendly message
-//           navigate.push("/login");
-//           setError(
-//             "This portal is for administrators only. Please use the MyGateBell mobile app.",
-//           );
-//         }
-//       }
-//     } catch (err: any) {
-//       setError(err.message || "Login failed. Please try again.");
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   return (
-//     <div className="min-h-screen bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center p-4">
-//       <div className="bg-white rounded-lg shadow-xl w-full max-w-md p-8">
-//         <div className="text-center mb-8">
-//           <h1 className="text-3xl font-bold text-gray-800">MyGateBell</h1>
-//           <p className="text-gray-600 mt-2">Admin Portal Login</p>
-//         </div>
-
-//         {error && (
-//           <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center space-x-2">
-//             <AlertCircle className="w-5 h-5 text-red-500" />
-//             <span className="text-red-700 text-sm">{error}</span>
-//           </div>
-//         )}
-
-//         <form onSubmit={handleSubmit} className="space-y-6">
-//           <div>
-//             <label
-//               htmlFor="phone"
-//               className="block text-sm font-medium text-gray-700 mb-2"
-//             >
-//               Phone Number
-//             </label>
-//             <div className="relative">
-//               <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-//               <input
-//                 type="tel"
-//                 id="phone"
-//                 value={phone}
-//                 onChange={(e) => setPhone(e.target.value)}
-//                 className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-//                 placeholder="Enter phone number"
-//                 required
-//               />
-//             </div>
-//           </div>
-
-//           <div>
-//             <label
-//               htmlFor="password"
-//               className="block text-sm font-medium text-gray-700 mb-2"
-//             >
-//               Password
-//             </label>
-//             <div className="relative">
-//               <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-//               <input
-//                 type="password"
-//                 id="password"
-//                 value={password}
-//                 onChange={(e) => setPassword(e.target.value)}
-//                 className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-//                 placeholder="Enter password"
-//                 required
-//               />
-//             </div>
-//           </div>
-
-//           <button
-//             type="submit"
-//             disabled={loading}
-//             className="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 transition disabled:bg-gray-400 disabled:cursor-not-allowed font-medium"
-//           >
-//             {loading ? "Logging in..." : "Login"}
-//           </button>
-//         </form>
-
-//         <div className="mt-6 text-center">
-//           <p className="text-sm text-gray-600">
-//             Don't have an account?{" "}
-//             <a href="/register" className="text-blue-500 hover:text-blue-600">
-//               Register
-//             </a>
-//           </p>
-//         </div>
-
-//         <div className="mt-8 pt-6 border-t">
-//           <p className="text-xs text-gray-500 text-center">
-//             For demo purposes, use your registered phone number and password
-//           </p>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default Login;
